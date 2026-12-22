@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אתונה המיתולוגית – סיור של שעתיים</title>
+<meta name="claude:search" content="מדריך סיור הליכה באתונה בעברית של כשעתיים. מפה עם שישה אתרים הקשורים למיתולוגיה היוונית, קישור לגוגל מפס, ולכל אתר סיפור שאפשר להאזין לו כמו מדריך סיורים. עיצוב כהה ובהיר בגווני תכלת וזהב.">
+<style>
+:root{--bg:#f7f3ea;--card:#fff;--ink:#1d2a3a;--mut:#5c6878;--acc:#1f5f8b;--gold:#b8872b;--line:#e3dccb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--card:#18222f;--ink:#eef1f5;--mut:#9aa7b8;--acc:#6db6e6;--gold:#e0b25a;--line:#2a3646}}
+:root[data-theme="dark"]{--bg:#0f1722;--card:#18222f;--ink:#eef1f5;--mut:#9aa7b8;--acc:#6db6e6;--gold:#e0b25a;--line:#2a3646}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:8px 0 2px;color:var(--acc)}
+h2{font-size:1.15rem;margin:0}
+.sub{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:600;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.gold{background:var(--gold);color:#1d1405}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+svg.map{width:100%;height:auto;display:block;border-radius:12px;background:var(--bg)}
+.pin{cursor:pointer}
+.pin circle{fill:var(--acc);stroke:#fff;stroke-width:2}
+.pin text{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle}
+.stop{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.stop:first-child{border-top:0}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.stop small{color:var(--mut);display:block}
+.art{width:100%;height:auto;display:block;border-radius:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:.8rem;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mut)}
+.story{max-height:34vh;overflow-y:auto;margin-top:10px;padding:10px 12px;background:var(--bg);border-radius:12px}
+.story p{margin:0 0 .6em;cursor:pointer}
+.hl{background:color-mix(in srgb,var(--gold) 35%,transparent);border-radius:4px}
+.tip{color:var(--mut);font-size:.9rem}
+a.back{color:var(--acc);text-decoration:none;font-weight:600}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.fx div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.85rem;line-height:1.4}.fx b{display:block;color:var(--gold);font-size:.75rem}.star{background:color-mix(in srgb,var(--gold) 16%,var(--bg));border:1.5px solid var(--gold);border-radius:12px;padding:8px 10px;margin:8px 0;font-size:.88rem}.star b{display:block;margin-bottom:4px}.sr{padding:5px 0;border-top:1px dashed var(--line)}.sr span{display:block}.sr span+span{color:var(--mut)}.story p.look{background:color-mix(in srgb,var(--acc) 15%,transparent);border-radius:8px;padding:4px 8px}.story p.on{outline:2px solid var(--gold);border-radius:8px}
+.fx .w2{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 15%,var(--bg));font-size:.95rem}
+.hero{border-radius:12px;padding:14px;color:#fff;text-align:center}.hero .big{font-size:3rem;line-height:1.1}.hb{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.hb a{background:rgba(0,0,0,.4);color:#fff;border-radius:99px;padding:7px 13px;text-decoration:none;font-size:.88rem;font-weight:600}.src{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.src a{font-size:.82rem;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--acc);text-decoration:none;background:var(--bg)}.story a{color:var(--acc);font-weight:600}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+var S=[
+{t:"מקדש זאוס האולימפי",ic:"⚡",c:"#c9a24b",min:15,la:37.9693,lo:23.7330,tag:"המבול של דאוקליון",tip:"אפשר לראות מבחוץ וגם להיכנס בכרטיס. הקשת של אדריאנוס נמצאת ממש לידו.",
+x:"ברוכים הבאים לתחילת הסיור. כאן עמד המקדש הגדול ביותר של אתונה, לזאוס מלך האלים. נשארו רק חמישה עשר עמודים גבוהים. לפי המיתוס, זאוס החליט פעם להשמיד את האנושות בגלל רשעותה ושלח מבול עצום. דאוקליון בנו של פרומתאוס בנה תיבה יחד עם אשתו פירה, ותשעה ימים הם צפו על המים. כשהמים ירדו, אומרים שהם התנקזו דרך סדק באדמה, ממש כאן באתונה, ובמקום הזה הוקם מזבח לזאוס. דאוקליון ופירה השליכו אבנים מאחורי גבם, ומהאבנים קמו בני אדם חדשים. כך, לפי היוונים, התחיל העולם מחדש. את המקדש סיימו לבנות רק אחרי שש מאות שנה, בימי הקיסר אדריאנוס."},
+{t:"תיאטרון דיוניסוס",ic:"🎭",c:"#8a4f9e",min:15,la:37.9704,lo:23.7277,tag:"לידת התיאטרון",tip:"בכניסה מדרום לאקרופוליס. עוד עשר דקות הליכה קלה בעלייה.",
+x:"זה התיאטרון העתיק ביותר בעולם. כאן עלו לראשונה מחזות של סופוקלס ואאוריפידס. הוא הוקדש לדיוניסוס, אל היין והשכרות. הסיפור שלו מוזר. אמו סמלה ביקשה לראות את זאוס במלוא תפארתו, והבזק האור שרף אותה. זאוס הציל את התינוק, תפר אותו אל ירכו, ושם הוא סיים להתפתח עד שנולד בפעם השנייה. מאז קראו לו הנולד פעמיים. בחגיגות דיוניסוס האתונאים ישבו כאן מהבוקר עד הערב, צפו בטרגדיות והצביעו על המחזה הטוב ביותר. התיאטרון נולד מתוך פולחן, ובו האדם צחק ובכה מול האלים. הכיסא המעוטר בשורה הראשונה היה שמור לכוהן של דיוניסוס."},
+{t:"הפרתנון",ic:"🦉",c:"#d9d2bf",min:25,la:37.9715,lo:23.7267,tag:"אתנה נגד פוסידון",tip:"כרטיס האקרופוליס נחוץ. מומלץ להגיע מוקדם או לפני השקיעה.",
+x:"הגענו ללב אתונה. הפרתנון נבנה לכבוד אתנה, אלת החוכמה, ושמו פירושו בית העלמה. מדוע היא שומרת העיר? בימי המלך קקרופס התחרו שני אלים על חסות העיר. פוסידון, אל הים, נעץ את הטרידנט שלו בסלע, ונבע מעיין מלוח. אתנה נטעה עץ זית. האזרחים השוו מתנות: מים שאי אפשר לשתות מול עץ שנותן אוכל, שמן ועץ להסקה. הם בחרו באתנה, והעיר נקראה על שמה. פוסידון כעס והציף את השדות. בתוך הפרתנון עמד פסל ענק של אתנה מזהב ושנהב, בגובה של כשנים עשר מטרים. הפסל אבד, אבל הסיפור נשאר חרות בכל אבן."},
+{t:"האראכתאיון",ic:"🫒",c:"#7aa05a",min:15,la:37.9724,lo:23.7263,tag:"עץ הזית והנחש",tip:"נמצא באקרופוליס, צפונית לפרתנון. חפשו את הקריאטידות.",
+x:"בצד הצפוני של האקרופוליס עומד מקדש קטן ויפהפה. לפי המסורת, זה המקום המדויק שבו התקיימה התחרות בין אתנה לפוסידון. בתוכו שמרו את סימני הטרידנט, באר של מים מלוחים, ועץ זית קדוש. הוא נשרף כשהפרסים כבשו את העיר, ואומרים שלמחרת צמח ממנו ענף ירוק חדש. כאן גם גר נחש קדוש, שומר הבית של אתנה. אם הנחש אכל את עוגת הדבש שהונחה לו, העיר הייתה בטוחה. ובקצה המקדש שש נשים מאבן, הקריאטידות, תומכות את הגג בראשן. הפסלים המקוריים שמורים היום במוזיאון האקרופוליס, ובמקדש עומדים העתקים. כדאי להתקרב ולהסתכל על הפרטים."},
+{t:"גבעת האריאופגוס",ic:"⚖️",c:"#9a6a3a",min:15,la:37.9722,lo:23.7242,tag:"המשפט הראשון בעולם",tip:"סלע חלק. נעלו נעליים עם אחיזה ושמרו על זהירות בירידה.",
+x:"כאן, על הסלע שממערב לאקרופוליס, נערך לפי המיתוס המשפט הראשון בעולם. שמו גבעת ארס. ארס, אל המלחמה, נשפט כאן על שהרג את הליררוטיוס, בן פוסידון. אבל המשפט המפורסם יותר הוא של אורסטס. הוא הרג את אמו קליטמנסטרה כנקמה על רצח אביו אגממנון, ואלות הנקמה, הארינים, רדפו אותו. אתנה כינסה חבר מושבעים של אזרחים. הקולות התחלקו שווה בשווה, ואתנה הכריעה לטובת הנאשם. הארינים כעסו, ואתנה שכנעה אותן להפוך לאאומנידות, האלות הטובות, ולגור בעיר. כך, אומרים, החליף המשפט את נקמת הדם. ואחר כך עמד כאן פאולוס השליח ונשא את דרשתו לאתונאים."},
+{t:"מקדש הפייסטוס",ic:"🔨",c:"#b8613a",min:15,la:37.9759,lo:23.7219,tag:"הנפח שנפל מהאולימפוס",tip:"הכניסה לאגורה העתיקה בכרטיס. המקדש נראה היטב גם מהגן שמסביבו.",
+x:"הגענו לתחנה האחרונה: המקדש השמור ביותר ביוון העתיקה. הוא הוקדש להפייסטוס, אל האש והנפחות. הוא היה האל היחיד שאינו יפה, ולפי אחד הסיפורים הרה אמו השליכה אותו מהאולימפוס, ובנפילה נפצע ברגליו. אבל הוא הפך לנפח הטוב ביותר בעולם, ויצר את ברקי זאוס, את שריונו של אכילס ואפילו את פנדורה, האישה הראשונה. הוא חשק באתנה, והיא דחתה אותו. הזרע נפל על האדמה, ומשם נולד אריכתוניוס, מלך אתונה העתידי, שאתנה גידלה בעצמה. לכן האתונאים כינו עצמם ילדי האדמה והאש. תודה שצעדתם איתי. נסיים עם כוס קפה יווני במונסטיראקי ובפלאקה."}
+];
+var app=document.getElementById("app"),tok=0;
+var X=["ברוכות הבאות לתחילת הסיור.|~עצרנה רגע והסתכלנה על העמודים הגבוהים. ספרנה אותם: נשארו חמישה עשר, וכל אחד בגובה של בניין בן חמש קומות בערך. ראשי העמודים מעוטרים בעלי אקנתוס. ואת העמוד השוכב על הקרקע הפילה סערה לפני יותר ממאה שנה.|כאן עמד מקדש זאוס, מלך האלים, אל הברק והשמיים. לפי המיתוס, זאוס החליט להשמיד את האנושות בגלל רשעותה ושלח מבול עצום. דאוקליון בנו של פרומתאוס בנה תיבה יחד עם אשתו פירה, ותשעה ימים הם צפו על המים.|~עכשיו הסתכלנה על האדמה שמתחת לעמודים. האתונאים סיפרו שכאן, בשטח המקדש, נפער סדק שבלע את מי המבול. דמיינה את המים העצומים יורדים אל תוך האדמה, ואת העמודים האלה עומדים מעליהם.|דאוקליון ופירה השליכו אבנים מאחורי גבם, ומהאבנים קמו בני אדם חדשים. כך, לפי היוונים, התחיל העולם מחדש. ואת המקדש עצמו סיימו לבנות רק כשש מאות שנה אחרי שהתחילו, בימי הקיסר אדריאנוס.",
+"זה התיאטרון העתיק ביותר בעולם.|~הסתכלנה על שורות המושבים. הן חצובות בשיפוע, כך שכל צופה יכלה לראות ולשמוע. עכשיו שימנה לב לכיסאות היפים בשורה הראשונה: הם היו שמורים לכוהן של דיוניסוס ולאישים חשובים.|התיאטרון הוקדש לדיוניסוס, אל היין וההנאה. אמו סמלה ביקשה לראות את זאוס במלוא תפארתו, והבזק האור שרף אותה. זאוס הציל את התינוק, תפר אותו אל ירכו, ושם הוא סיים להתפתח עד שנולד בפעם השנייה. מאז קראו לו הנולד פעמיים.|~עכשיו התבוננה ברצפה שלפני הבמה. כאן עמדה המקהלה, והשחקנים לבשו מסכות. כאן עלו מחזות של סופוקלס ואאוריפידס, ובחג דיוניסוס האתונאים ישבו מהבוקר עד הערב והצביעו על המחזה הטוב ביותר.|התיאטרון נולד מתוך פולחן, ובו האדם צחק ובכה מול האלים.",
+"הגענו ללב אתונה.|~הסתכלנה על שורת העמודים הגדולה. יש כאן ארבעים ושישה עמודים מסביב, ועליהם משולש גדול, הגמלון. בצד המזרחי הוא סיפר איך אתנה נולדה מראשו של זאוס, כבר בשריון, ובצד המערבי את התחרות שעליה אספר עכשיו.|הפרתנון הוקדש לאתנה, אלת החוכמה, ושמו פירושו בית העלמה. בימי המלך קקרופס התחרו שני אלים על חסות העיר. פוסידון, אל הים, נעץ את הטרידנט שלו בסלע, ונבע מעיין מלוח. אתנה נטעה עץ זית. האזרחים השוו מתנות: מים שאי אפשר לשתות מול עץ שנותן אוכל ושמן. הם בחרו באתנה, והעיר נקראה על שמה.|~עכשיו התבוננה אל החלל שבתוך המבנה. כאן עמד פסל ענק של אתנה מזהב ושנהב, בגובה של כשנים עשר מטרים. הפסל אבד, ונשארו רק העמודים והסיפור.|שימנה לב איך האבן מחזיקה את כל זה כבר כמעט אלפיים וחמש מאות שנה.",
+"צעדנו כמה צעדים צפונה, ואנחנו במקום שבו, לפי המסורת, התקיימה התחרות בין אתנה לפוסידון.|~הסתכלנה על המרפסת עם שש הנשים מאבן, הקריאטידות. שימנה לב שכל אחת עומדת קצת אחרת, ושהן נושאות את הגג על ראשן. אלה העתקים, והמקוריים שמורים במוזיאון האקרופוליס.|~עכשיו הסתכלנה אל המרפסת הצפונית, אל הרצפה והגג שלה. יש בגג פתח, ובסלע מתחתיו נשמרו, אומרים, סימני הטרידנט של פוסידון.|ועץ הזית שבסמוך ממשיך את העץ הקדוש של אתנה. העץ המקורי נשרף כשהפרסים כבשו את העיר, ואומרים שלמחרת צמח ממנו ענף ירוק חדש.|כאן גר גם נחש קדוש, שומר הבית של אתנה. אם הוא אכל את עוגת הדבש שהונחה לו, העיר הייתה בטוחה.",
+"זה הסלע שממערב לאקרופוליס, ושמו גבעת ארס.|~הסתכלנה על הסלע שמתחת לרגליכן. יש כאן מדרגות חצובות ושרידי ספסלים. השופטים ישבו על הסלע הזה, תחת השמיים.|לפי המיתוס, נערך כאן המשפט הראשון בעולם. ארס, אל המלחמה, נשפט על שהרג את בן פוסידון. אבל המשפט המפורסם יותר הוא של אורסטס. הוא הרג את אמו קליטמנסטרה כנקמה על רצח אביו אגממנון, והארינים, אלות הנקמה, רדפו אותו.|~הסתכלנה עכשיו אל האקרופוליס שמעליכן. אתנה כינסה חבר מושבעים של אזרחים. הקולות התחלקו שווה בשווה, ואתנה הכריעה לטובת הנאשם. הארינים כעסו, ואתנה שכנעה אותן להפוך לאאומנידות, האלות הטובות, ולגור בעיר. כך, אומרים, החליף המשפט את נקמת הדם.|ובמאה הראשונה, לפי ספר מעשי השליחים, עמד כאן פאולוס השליח ונשא את דרשתו לאתונאים.",
+"הגענו לתחנה האחרונה: המקדש השמור ביותר ביוון העתיקה.|~הסתכלנה על העמודים והגג. כמעט הכול עומד במקומו, כי במשך מאות שנים המקדש שימש ככנסייה. שימנה לב לפסלונים הקטנים מעל העמודים: הם מציגים את מעלליהם של הרקלס ותזאוס.|המקדש הוקדש להפייסטוס, אל האש והנפחות, שהיה האל היחיד שאינו יפה. לפי אחד הסיפורים הרה אמו השליכה אותו מהאולימפוס, ובנפילה נפצע ברגליו. אבל הוא הפך לנפח הטוב ביותר בעולם, ויצר את ברקי זאוס, את שריונו של אכילס ואפילו את פנדורה, האישה הראשונה.|~הסתכלנה סביבכן על הגבעה. בימי קדם התגוררו כאן נפחים וקדרים, והם עבדו בצל האל שלהם.|הוא חשק באתנה, והיא דחתה אותו. הזרע נפל על האדמה, ומשם נולד אריכתוניוס, מלך אתונה העתידי, שאתנה גידלה בעצמה. לכן האתונאים כינו עצמם ילדי האדמה והאש.|תודה שצעדתן איתי. נסיים עם כוס קפה יווני במונסטיראקי ובפלאקה."];
+var V=[[["15 עמודים קורינתיים ענקיים, בגובה כ-17 מטרים","זאוס שולט בברקים ובשמיים, ולכן בנו לו בית שמרשים מרחוק"],["עמוד שוכב על הקרקע","נפל בסערה ב-1852, תזכורת שגם בית של אל יכול ליפול"],["האדמה שמתחת למקדש","לפי המסורת, בה נבלעו מי המבול של דאוקליון"]],[["שורות מושבים חצובות בשיפוע על המדרון","חגיגות דיוניסוס נמשכו ימים, ובהן תחרויות מחזות"],["כיסאות מעוטרים בשורה הראשונה","שמורים לכוהן של דיוניסוס ולאישים חשובים"],["הרצפה שלפני הבמה","כאן עמדה המקהלה, ומכאן התחיל התיאטרון המערבי"]],[["46 עמודים דוריים סביב המבנה","בית של אתנה, העלמה והשומרת של העיר"],["המשולש בחזית ובגב (הגמלון)","במזרח: לידת אתנה מראשו של זאוס. במערב: התחרות מול פוסידון"],["החלל הפנימי","כאן עמד פסל הזהב והשנהב של אתנה, בגובה כ-12 מטרים"]],[["שש נשים מאבן שתומכות בגג","הקריאטידות, שומרות בית אתנה (המקוריות במוזיאון)"],["עץ זית שנטוע בסמוך","ממשיך את עץ הזית של אתנה מהתחרות"],["פתח בגג המרפסת הצפונית","לפי המסורת, כאן נשמרו סימני הטרידנט של פוסידון"]],[["מדרגות חצובות וספסלים בסלע","כאן ישבו השופטים, תחת השמיים"],["נוף ישר אל האקרופוליס","אתנה הכריעה כאן לטובת אורסטס"],["המדרגות העולות אל הסלע","לפי מעשי השליחים, פאולוס נשא כאן דרשה"]],[["עמודים וגג שלמים כמעט לגמרי","המקדש שימש ככנסייה, ולכן שרד"],["פסלונים קטנים מעל העמודים","מעללי הרקלס ותזאוס, גיבורים שהאתונאים אהבו"],["הגבעה מסביב","שכונת נפחים וקדרים, שעבדו בצל הפייסטוס אל האש"]]];
+S.forEach(function(s,i){s.x=X[i];s.v=V[i]});S[3].tip="חפשנה את הקריאטידות. הן במרפסת הדרומית של המקדש.";S[4].tip="הסלע חלק. נעלנה נעליים עם אחיזה ושמרנה על זהירות בירידה.";
+function star(i){return '<div class="star"><b>⭐ מה רואות מולנו ואיך זה קשור לסיפור</b>'+S[i].v.map(function(r){return '<div class="sr"><span>👀 '+r[0]+'</span><span>📖 '+r[1]+'</span></div>'}).join('')+'</div>'}
+function play2(text){var m=document.getElementById("msg");
+if(!("speechSynthesis" in window)){m.textContent="הדפדפן לא תומך בהקראה. אפשר לקרוא את הסיפור בכתב.";return}
+stop();var my=++tok,segs=text.split("|"),els=document.querySelectorAll("#st p");playing=true;setBtn();
+var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^he/i.test(x.lang)})[0];
+function clr(){els.forEach(function(e){e.classList.remove("on")})}
+function done(){playing=false;setBtn();m.textContent="";clr()}
+(function seg(j){if(my!==tok)return;if(j>=segs.length){done();return}
+var look=segs[j].charAt(0)=="~",t=look?segs[j].slice(1):segs[j],parts=t.match(/[^.!?]+[.!?]*/g)||[t];
+clr();if(els[j]){els[j].classList.add("on");els[j].scrollIntoView({block:"nearest",behavior:"smooth"})}
+(function nx(k){if(my!==tok)return;if(k>=parts.length){if(look){var n=10;m.textContent="👀 הסתכלנה סביב... "+n;var iv=setInterval(function(){if(my!==tok){clearInterval(iv);return}n--;m.textContent="👀 הסתכלנה סביב... "+n;if(n<=0){clearInterval(iv);m.textContent="";seg(j+1)}},1000)}else seg(j+1);return}
+var u=new SpeechSynthesisUtterance(parts[k].trim());u.lang="he-IL";if(v)u.voice=v;u.rate=.95;u.onend=function(){nx(k+1)};u.onerror=function(){if(my===tok)done()};speechSynthesis.speak(u)})(0)})(0)}
+var F=[["המאה ה-6 לפנה״ס עד 131 לספירה","זאוס","15 עמודים קורינתיים ענקיים","כרטיס נפרד","המבול הגדול והסדק שבלע את המים"],["המאה ה-6 לפנה״ס","דיוניסוס, אל היין והתיאטרון","מושבי אבן וכיסא הכוהן","כלול בכרטיס האקרופוליס","נולד פעמיים, ומשם נולד התיאטרון"],["447–432 לפנה״ס","אתנה","העמודים הדוריים והפסלונים","כרטיס האקרופוליס","אתנה ניצחה את פוסידון בעץ זית"],["421–406 לפנה״ס","אתנה ופוסידון","הקריאטידות ועץ הזית","כרטיס האקרופוליס","המקום שבו התחרו האלים על העיר"],["בית דין קדום","ארס ואתנה","נוף לאגורה ולאקרופוליס","חינם","המשפט הראשון: אורסטס מול אלות הנקמה"],["449–415 לפנה״ס","הפייסטוס ואתנה","המקדש הדורי השמור ביותר","כרטיס האגורה העתיקה","הנפח הצולע שהפך לאמן הגדול"]];
+var T=[[["דאוקליון","https://en.wikipedia.org/wiki/Deucalion"],["אדריאנוס","https://en.wikipedia.org/wiki/Hadrian"]],[["דיוניסוס","https://en.wikipedia.org/wiki/Dionysus"],["סופוקלס","https://en.wikipedia.org/wiki/Sophocles"],["סמלה","https://en.wikipedia.org/wiki/Semele"]],[["פוסידון","https://en.wikipedia.org/wiki/Poseidon"],["קקרופס","https://en.wikipedia.org/wiki/Cecrops_I"],["אתנה","https://en.wikipedia.org/wiki/Athena"]],[["הקריאטידות","https://en.wikipedia.org/wiki/Caryatid"],["פוסידון","https://en.wikipedia.org/wiki/Poseidon"]],[["אורסטס","https://en.wikipedia.org/wiki/Orestes"],["הארינים","https://en.wikipedia.org/wiki/Erinyes"],["פאולוס","https://en.wikipedia.org/wiki/Paul_the_Apostle"]],[["הפייסטוס","https://en.wikipedia.org/wiki/Hephaestus"],["פנדורה","https://en.wikipedia.org/wiki/Pandora"],["אריכתוניוס","https://en.wikipedia.org/wiki/Erichthonius_of_Athens"]]];
+var L=[[["ויקיפדיה: המקדש","https://en.wikipedia.org/wiki/Temple_of_Olympian_Zeus,_Athens"],["ויקיפדיה: דאוקליון","https://en.wikipedia.org/wiki/Deucalion"],["מקור עתיק: אפולודורוס","https://www.perseus.tufts.edu/hopper/text?doc=Apollod.+1.7.2"]],[["ויקיפדיה: התיאטרון","https://en.wikipedia.org/wiki/Theatre_of_Dionysus"],["ויקיפדיה: דיוניסוס","https://en.wikipedia.org/wiki/Dionysus"],["Theoi: דיוניסוס","https://www.theoi.com/Olympios/Dionysos.html"]],[["ויקיפדיה: הפרתנון","https://en.wikipedia.org/wiki/Parthenon"],["ויקיפדיה: אתנה","https://en.wikipedia.org/wiki/Athena"],["מקור עתיק: אפולודורוס","https://www.perseus.tufts.edu/hopper/text?doc=Apollod.+3.14.1"]],[["ויקיפדיה: האראכתאיון","https://en.wikipedia.org/wiki/Erechtheion"],["Theoi: פוסידון","https://www.theoi.com/Olympios/Poseidon.html"],["Theoi: אתנה","https://www.theoi.com/Olympios/Athena.html"]],[["ויקיפדיה: האריאופגוס","https://en.wikipedia.org/wiki/Areopagus"],["ויקיפדיה: אורסטס","https://en.wikipedia.org/wiki/Orestes"],["Theoi: ארס","https://www.theoi.com/Olympios/Ares.html"]],[["ויקיפדיה: המקדש","https://en.wikipedia.org/wiki/Temple_of_Hephaestus"],["Theoi: הפייסטוס","https://www.theoi.com/Olympios/Hephaistos.html"],["מקור עתיק: אפולודורוס","https://www.perseus.tufts.edu/hopper/text?doc=Apollod.+3.14.6"]]];
+function lk(i,p){(T[i]||[]).forEach(function(t){p=p.replace(t[0],'<a target="_blank" rel="noopener" href="'+t[1]+'">'+t[0]+'</a>')});return p}
+function srcs(i){return '<div class="src"><span class="tip">📚 מקורות:</span>'+L[i].map(function(l){return '<a target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+'</a>'}).join('')+'</div>'}
+function hero(i){var s=S[i],q=encodeURIComponent(s.t+' אתונה'),a=s.la+','+s.lo,m='https://www.google.com/maps/@?api=1&amp;';return '<div class="hero" style="background:linear-gradient(135deg,'+s.c+',#1f5f8b)"><div class="big">'+s.ic+'</div><div class="hb"><a target="_blank" rel="noopener" href="'+m+'map_action=pano&amp;viewpoint='+a+'">📷 Street View</a><a target="_blank" rel="noopener" href="'+m+'map_action=map&amp;center='+a+'&amp;zoom=18&amp;basemap=satellite">🛰️ מבט לוויין</a><a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&amp;q='+q+'">🖼️ תמונות</a></div></div>'}
+function facts(i){var f=F[i];return '<div class="fx"><div class="w2"><b>🧠 בקצרה</b>'+f[4]+'</div><div><b>⏳ תקופה</b>'+f[0]+'</div><div><b>👑 האל</b>'+f[1]+'</div><div><b>👀 מה לראות</b>'+f[2]+'</div><div><b>🎟️ כרטיס</b>'+f[3]+'</div></div>'}
+function art2(i){var s=S[i],W='#f4efe2',x='';
+function col(a,y,h){return '<rect x="'+a+'" y="'+y+'" width="12" height="'+h+'" fill="'+W+'"/><rect x="'+(a-3)+'" y="'+y+'" width="18" height="6" fill="'+W+'"/>'}
+var k,e;
+if(i==0){for(k=0;k<5;k++)x+=col(150+k*34,30,100);x+='<rect x="140" y="22" width="170" height="8" fill="'+W+'"/><polygon points="70,10 52,62 66,62 54,108 92,52 76,52 90,10" fill="#ffd84a"/><text x="350" y="120" font-size="40" text-anchor="middle">🌊</text>'}
+if(i==1){x='<path d="M40 140 A160 120 0 0 1 360 140" fill="none" stroke="'+W+'" stroke-width="10"/><path d="M75 140 A125 92 0 0 1 325 140" fill="none" stroke="'+W+'" stroke-width="10" opacity=".8"/><path d="M110 140 A90 64 0 0 1 290 140" fill="none" stroke="'+W+'" stroke-width="10" opacity=".6"/><text x="200" y="128" font-size="46" text-anchor="middle">🎭</text><text x="70" y="60" font-size="30">🍇</text><text x="310" y="60" font-size="30">🍷</text>'}
+if(i==2){x='<polygon points="0,150 80,105 320,105 400,150 400,170 0,170" fill="#8a7a5a"/><polygon points="90,52 200,22 310,52" fill="'+W+'"/>';for(k=0;k<7;k++)x+='<rect x="'+(96+k*33)+'" y="54" width="12" height="50" fill="'+W+'"/>';x+='<text x="40" y="92" font-size="38">🦉</text><text x="350" y="92" font-size="34">🫒</text>'}
+if(i==3){x='<rect x="96" y="90" width="12" height="50" fill="#6b4a2a"/><circle cx="102" cy="72" r="36" fill="#5f8f4a"/><rect x="170" y="46" width="200" height="8" fill="'+W+'"/>';for(k=0;k<4;k++)x+='<rect x="'+(190+k*42)+'" y="72" width="14" height="62" rx="5" fill="'+W+'"/><circle cx="'+(197+k*42)+'" cy="64" r="8" fill="'+W+'"/>';x+='<text x="330" y="30" font-size="30">🔱</text>'}
+if(i==4){x='<polygon points="0,150 60,100 150,60 230,70 320,110 400,150 400,170 0,170" fill="#8d7556"/><polygon points="150,60 230,70 210,88 160,84" fill="#a58b69"/><text x="190" y="52" font-size="44" text-anchor="middle">⚖️</text><text x="330" y="90" font-size="28">🏛️</text>'}
+if(i==5){x='<polygon points="60,150 100,120 300,120 340,150" fill="#8a7a5a"/><polygon points="100,60 200,34 300,60" fill="'+W+'"/>';for(k=0;k<6;k++)x+='<rect x="'+(104+k*36)+'" y="62" width="12" height="58" fill="'+W+'"/>';x+='<text x="36" y="112" font-size="34">🔥</text><text x="350" y="112" font-size="34">🔨</text>'}
+return '<svg class="art" viewBox="0 0 400 170" role="img" aria-label="'+s.t+'"><defs><linearGradient id="g'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4dd"/><stop offset="1" stop-color="#f6d9a0"/></linearGradient></defs><rect width="400" height="170" fill="url(#g'+i+')"/><circle cx="360" cy="26" r="16" fill="#ffe08a"/><rect y="140" width="400" height="30" fill="'+s.c+'"/>'+x+'</svg>'}
+function gm(s){return "https://www.google.com/maps/search/?api=1&query="+s.la+","+s.lo}
+var route="https://www.google.com/maps/dir/?api=1&origin="+S[0].la+","+S[0].lo+"&destination="+S[5].la+","+S[5].lo+"&waypoints="+S.slice(1,5).map(function(s){return s.la+","+s.lo}).join("%7C")+"&travelmode=walking";
+function px(s){return [Math.round((s.lo-23.718)*26333),Math.round((37.977-s.la)*33333)]}
+function stopArt(s){var cols="";for(var i=0;i<7;i++)cols+='<rect x="'+(60+i*40)+'" y="70" width="14" height="60" fill="#f4efe2" opacity=".92"/>';
+return '<svg class="art" viewBox="0 0 400 170" role="img" aria-label="'+s.t+'"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4dd"/><stop offset="1" stop-color="#f6d9a0"/></linearGradient></defs><rect width="400" height="170" fill="url(#g)"/><circle cx="340" cy="38" r="20" fill="#ffe08a"/><polygon points="40,70 200,30 360,70" fill="#f4efe2"/><rect x="48" y="130" width="304" height="10" fill="#e6ddc6"/><rect x="0" y="140" width="400" height="30" fill="'+s.c+'"/>'+cols+'<text x="200" y="112" font-size="44" text-anchor="middle">'+s.ic+'</text></svg>'}
+function home(){stop();
+var pins=S.map(function(s,i){var p=px(s);return '<g class="pin" data-i="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="15"/><text x="'+p[0]+'" y="'+(p[1]+5)+'">'+(i+1)+'</text></g>'}).join("");
+var pts=S.map(function(s){return px(s).join(",")}).join(" ");
+app.innerHTML='<h1>אתונה המיתולוגית</h1><p class="sub">סיור הליכה של כשעתיים · 6 תחנות · סיפורים להאזנה</p>'+
+'<div class="card"><svg class="map" viewBox="0 0 420 300" role="img" aria-label="מפה סכמטית של התחנות"><text x="410" y="292" font-size="10" fill="var(--mut)" text-anchor="end">מפה סכמטית, לפי מיקום יחסי</text><polyline points="'+pts+'" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="7 5"/>'+pins+'</svg>'+
+'<div class="row"><a class="btn" target="_blank" rel="noopener" href="'+route+'">🧭 המסלול בגוגל מפס</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/@37.9715,23.7267,16z/data=!3m1!1e3">🛰️ מבט לוויין על האזור</a><button class="btn gold" data-i="0">▶ תחילת הסיור</button></div></div>'+
+'<div class="card">'+S.map(function(s,i){return '<div class="stop" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div><h2>'+s.t+'</h2><small>'+s.tag+' · כ-'+s.min+' דקות</small></div></div>'}).join("")+'<p class="tip">סך הכול כ-100 דקות באתרים ועוד כ-20 דקות הליכה בין התחנות.</p></div>';
+app.querySelectorAll("[data-i]").forEach(function(e){e.onclick=function(){location.hash="stop-"+(+e.dataset.i+1)}})}
+function stopView(i){stop();var s=S[i],paras=s.x.split("|");
+var n=i<5?'<button class="btn alt" id="nx">התחנה הבאה ◀</button>':'';
+app.innerHTML='<p><a class="back" href="#">→ חזרה למפה</a></p>'+'<div class="card" style="padding:10px">'+hero(i)+'<h1 style="margin-top:10px">'+(i+1)+'. '+s.t+'</h1><div class="chips"><span class="chip">'+s.tag+'</span><span class="chip">כ-'+s.min+' דקות</span></div>'+
+''+star(i)+facts(i)+'<div class="row" style="margin-top:0"><button class="btn gold" id="pl">🎧 האזנה לסיפור</button><a class="btn alt" target="_blank" rel="noopener" href="'+gm(s)+'">📍 גוגל מפס</a>'+n+'</div>'+
+'<div class="story" id="st">'+paras.map(function(p){var l=p.charAt(0)=="~";return '<p'+(l?' class="look"':'')+'>'+(l?'👀 ':'')+lk(i,l?p.slice(1):p)+'</p>'}).join("")+'</div>'+srcs(i)+'<p class="tip">💡 '+s.tip+'</p><p class="tip" id="msg">👆 לחצי על פסקה כדי להקשיב מנקודה זו. 🔇 אין קול? הסיפור כתוב למעלה, ובדקנה שהטלפון לא במצב שקט.</p></div>';
+document.getElementById("pl").onclick=function(){ctl(s.x)};
+document.querySelectorAll("#st p").forEach(function(e,j){e.onclick=function(ev){if(ev.target.closest("a"))return;run(s.x,j,0)}});if(i<5)document.getElementById("nx").onclick=function(){location.hash="stop-"+(i+2)}}
+var playing=false;
+var mode=0,cur={j:0,k:0};
+function setBtn(){var b=document.getElementById("pl");if(b)b.textContent=mode==1?"⏸ עצירה":mode==2?"▶ המשך":"🎧 האזנה לסיפור"}
+var pm="n";
+function chunks(t){var o=[];(t.match(/[^.!?]+[.!?]*/g)||[t]).forEach(function(s){if(s.length<=70)o.push(s);else o=o.concat(s.match(/[^,]+,?/g))});return o}
+function ctl(text){var ss=speechSynthesis;
+if(mode==0)run(text,0,0);
+else if(mode==1){try{ss.pause()}catch(e){}mode=2;setBtn();pm="n";setTimeout(function(){if(mode==2&&ss.speaking&&!ss.paused){tok++;try{ss.cancel()}catch(e){}pm="r"}},250)}
+else{if(pm=="n"){try{ss.resume()}catch(e){}mode=1;setBtn();setTimeout(function(){if(mode==1&&!ss.speaking&&!ss.pending)run(text,cur.j,cur.k)},400)}else run(text,cur.j,cur.k)}}
+function run(text,j0,k0){var m=document.getElementById("msg");
+if(!("speechSynthesis" in window)){m.textContent="הדפדפן לא תומך בהקראה. אפשר לקרוא את הסיפור בכתב.";return}
+try{speechSynthesis.cancel()}catch(e){}
+var my=++tok,segs=text.split("|"),els=document.querySelectorAll("#st p");mode=1;playing=true;setBtn();
+var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^he/i.test(x.lang)})[0];
+m.textContent=v?"":"לא נמצא קול עברי במכשיר. אם אין שמע, הוסיפנה קול עברי בהגדרות ההקראה.";
+function clr(){els.forEach(function(e){e.classList.remove("on")})}
+function seg(j,k){if(my!==tok)return;if(j>=segs.length){mode=0;playing=false;setBtn();clr();return}
+var t=segs[j].replace(/^~/,""),parts=chunks(t);
+clr();if(els[j]){els[j].classList.add("on");els[j].scrollIntoView({block:"nearest",behavior:"smooth"})}
+(function nx(k){if(my!==tok)return;if(k>=parts.length){seg(j+1,0);return}cur.j=j;cur.k=k;
+var u=new SpeechSynthesisUtterance(parts[k].trim());u.lang="he-IL";if(v)u.voice=v;u.rate=.95;u.onend=function(){nx(k+1)};speechSynthesis.speak(u)})(k)}
+setTimeout(function(){seg(j0,k0)},80)}
+function stop(){tok++;mode=0;playing=false;try{speechSynthesis.cancel()}catch(e){}setBtn()}
+function play(text){var m=document.getElementById("msg");
+if(!("speechSynthesis" in window)){m.textContent="הדפדפן שלכם לא תומך בהקראה. אפשר לקרוא את הסיפור בכתב.";return}
+stop();var my=++tok,parts=text.match(/[^.!?]+[.!?]*/g)||[text];playing=true;setBtn();
+var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^he/i.test(x.lang)})[0];
+if(!v)m.textContent="לא נמצא קול עברי במכשיר. אם אין שמע, הוסיפנה קול עברי בהגדרות הנגישות או ההקראה של המכשיר.";else m.textContent="";
+(function next(k){if(my!==tok)return;if(k>=parts.length){playing=false;setBtn();return}
+var u=new SpeechSynthesisUtterance(parts[k].trim());u.lang="he-IL";if(v)u.voice=v;u.rate=.95;
+u.onend=function(){next(k+1)};u.onerror=function(){if(my===tok){playing=false;setBtn()}};
+speechSynthesis.speak(u)})(0)}
+function go(){var h=location.hash.match(/^#stop-([1-6])$/);h?stopView(+h[1]-1):home();window.scrollTo(0,0)}
+window.addEventListener("hashchange",go);
+if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=function(){};
+go();
+</script>
+</body>
+</html>
