@@ -114,7 +114,7 @@ app.innerHTML='<p><a class="back" href="#">→ ללוח הטיול</a></p><h1>א
 app.querySelectorAll("[data-i]").forEach(function(e){e.onclick=function(){location.hash="stop-"+(+e.dataset.i+1)}});initMap()}
 function stopView(i){stop();var s=S[i],paras=s.x.split("|");
 var n=i<5?'<button class="btn alt" id="nx">התחנה הבאה ◀</button>':'';
-app.innerHTML='<p><a class="back" href="#tour">→ חזרה למפת הסיור</a></p>'+'<div class="card" style="padding:10px">'+hero(i)+'<h1 style="margin-top:10px">'+(i+1)+'. '+s.t+'</h1><div class="chips"><span class="chip">'+s.tag+'</span><span class="chip">כ-'+s.min+' דקות</span></div>'+
+app.innerHTML='<p><a class="back" href="'+(LAST||"#tour")+'">→ חזרה</a></p>'+'<div class="card" style="padding:10px">'+hero(i)+'<h1 style="margin-top:10px">'+(i+1)+'. '+s.t+'</h1><div class="chips"><span class="chip">'+s.tag+'</span><span class="chip">כ-'+s.min+' דקות</span></div>'+
 ''+star(i)+facts(i)+'<div class="row" style="margin-top:0"><button class="btn gold" id="pl">🎧 האזנה לסיפור</button><a class="btn alt" target="_blank" rel="noopener" href="'+gm(s)+'">📍 גוגל מפס</a>'+n+'</div>'+
 '<div class="story" id="st">'+paras.map(function(p){var l=p.charAt(0)=="~";return '<p'+(l?' class="look"':'')+'>'+(l?'👀 ':'')+lk(i,l?p.slice(1):p)+'</p>'}).join("")+'</div>'+srcs(i)+'<p class="tip">💡 '+s.tip+'</p><p class="tip" id="msg">👆 לחצי על פסקה כדי להקשיב מנקודה זו. 🔇 אין קול? הסיפור כתוב למעלה, ובדקנה שהטלפון לא במצב שקט.</p></div>';
 document.getElementById("pl").onclick=function(){ctl(s.x)};loadPhoto(i);
@@ -179,43 +179,52 @@ var G="https://www.google.com/maps/dir/?api=1&origin=Petmeza%208%2C%20Athens%2C%
 var TRIP=[
 {d:"29.12",n:"שלישי",t:"נחיתה והתמקמות",g:G+"Petmeza%208%2C%20Athens%2C%20Greece&travelmode=walking",p:[["קוקאקי",37.964,23.725]],i:[
 ["לילה","נחיתה, התמקמות בדירה ב-Petmeza 8 וסיבוב קצר בקוקאקי","נשארות בדירה, מזמינות משלוח או יושבות במקום מחומם ליד","קוקאקי","טיסת לילה","restaurants Koukaki Athens",0]]},
-{d:"30.12",n:"רביעי",t:"פלאקה, Ermou וסינטגמה",g:G+"Little%20Kook%2C%20Karaiskaki%2017%2C%20Athens&waypoints=Plaka%2C%20Athens%7CErmou%20Street%2C%20Athens%7Cattica%20City%20Link%2C%20Athens%7CSyntagma%20Square%2C%20Athens&travelmode=walking",p:[["פלאקה",37.9725,23.73],["Ermou",37.9762,23.73],["attica",37.977,23.734],["סינטגמה",37.9755,23.7348],["Little Kook",37.9779,23.7245]],i:[
+{d:"30.12",n:"רביעי",t:"פלאקה, Ermou וסינטגמה",g:G+"Little%20Kook%2C%20Karaiskaki%2017%2C%20Athens&waypoints=Plaka%2C%20Athens%7CErmou%20Street%2C%20Athens%7Cattica%20City%20Link%2C%20Athens%7CSyntagma%20Square%2C%20Athens&travelmode=walking",p:[["מקדש זאוס",37.9693,23.733],["פלאקה",37.9725,23.73],["Ermou",37.9762,23.73],["attica",37.977,23.734],["סינטגמה",37.9755,23.7348],["Little Kook",37.9779,23.7245]],i:[
 ["בוקר","קפה ומאפה בדרך לפלאקה","קפה סגור ומחומם בקוקאקי או בפלאקה","פלאקה","","cafe Plaka Athens",0],
+["🏛️ תוך כדי הדרך","סיור מיתולוגי: מקדש זאוס והמבול","—","ליד שער אדריאנוס","אפשר לראות מבחוץ, בדרך לפלאקה ולסינטגמה","Temple of Olympian Zeus, Athens",1,[0]],
 ["בוקר–צהריים","סמטאות פלאקה המקושטות ושופינג ב-Ermou","קניות מקורות ב-attica (Panepistimiou 9) וחנויות סביב סינטגמה","פלאקה / Ermou","שעות השמש הכי נעימות","Ermou Street Athens",1],
 ["צהריים","ארוחת צהריים","אותו דבר, בפנים","פלאקה / מרכז","","lunch Plaka Athens",0],
 ["אחה״צ–ערב","כיכר סינטגמה (עץ חג המולד והאורות), פסירי ואופציה ל-Christmas Factory","בר או קפה מקושט וסגור במקום הליכה ארוכה בחוץ","סינטגמה / פסירי","להתלבש חם","Syntagma Square Athens",1],
 ["לילה","דרינק או קינוח יווני","אותו דבר, בפנים","פסירי","Little Kook הוא היעד בלינק של היום","Little Kook, Karaiskaki 17, Athens",1]]},
 {d:"31.12",n:"חמישי",t:"ערב שנה חדשה ומסיבת רווקות",g:G+"Petmeza%208%2C%20Athens%2C%20Greece&waypoints=Monastiraki%2C%20Athens%7CErmou%20Street%2C%20Athens&travelmode=walking",p:[["מונסטיראקי",37.9761,23.7256],["Ermou",37.9762,23.73]],i:[
 ["בוקר","בראנץ׳ של ערב השנה החדשה","אותו דבר, בפנים","קוקאקי / מרכז","","brunch Koukaki Athens",0],
-["לפני החג","מונסטיראקי והשלמות קצרות ב-Ermou","גיחה ממוקדת ל-attica לפני הסגירה","מונסטיראקי","חנויות רבות סוגרות מוקדם. אם נשאר זמן: מקדש הפייסטוס (בדקנה שעות)","Monastiraki Athens",1,[5]],
+["לפני החג","מונסטיראקי והשלמות קצרות ב-Ermou","גיחה ממוקדת ל-attica לפני הסגירה","מונסטיראקי","חנויות רבות סוגרות מוקדם","Monastiraki Athens",1],
 ["צהריים","צהריים קלילים וחזרה לדירה למנוחה והתארגנות","אותו דבר","מרכז / קוקאקי","","lunch Koukaki Athens",0],
 ["ערב ולילה","🎉 מסיבת רווקות וטברנה","הכול בפנים. להזמין מוניות מראש","לפי הזמנה","כבר סגור! להביא מעיל לדרך","",1]]},
-{d:"1.1",n:"שישי",t:"התאוששות, תצפיות ושקיעה",g:G+"Syntagma%20Square%2C%20Athens&waypoints=Areopagus%20Hill%2C%20Athens%7CAnafiotika%2C%20Athens%7CNational%20Garden%2C%20Athens%7CMount%20Lycabettus%2C%20Athens&travelmode=walking",p:[["Areopagus",37.9722,23.7242],["אנאפיוטיקה",37.9722,23.7275],["הגנים הלאומיים",37.973,23.737],["ליקבטוס",37.9819,23.7432]],i:[
+{d:"1.1",n:"שישי",t:"התאוששות, תצפיות ושקיעה",g:G+"Syntagma%20Square%2C%20Athens&waypoints=Areopagus%20Hill%2C%20Athens%7CAnafiotika%2C%20Athens%7CNational%20Garden%2C%20Athens%7CMount%20Lycabettus%2C%20Athens&travelmode=walking",p:[["Areopagus",37.9722,23.7242],["אנאפיוטיקה",37.9722,23.7275],["הגנים הלאומיים",37.973,23.737],["ליקבטוס",37.9819,23.7432],["Kalua (מיקום משוער)",37.9793,23.7325]],i:[
 ["בוקר מאוחר","בראנץ׳ התאוששות","אותו דבר, בפנים","קוקאקי / מרכז","1.1 חג: חנויות ואתרים סגורים","brunch Athens center",0],
 ["צהריים–שקיעה","תצפית מגבעת Areopagus, אנאפיוטיקה, הגנים הלאומיים וליקבטוס בשקיעה","בגשם מוותרות על ליקבטוס ואבנים רטובות, ועוברות לרופטופ סגור או קפה עם נוף","מרכז / ליקבטוס","פתוח חופשי בחג. מעיל וצעיף לליקבטוס. את מקדש זאוס אפשר לראות מבחוץ","Mount Lycabettus Athens",1,[4,0]],
-["ערב","ארוחת ערב וסיבוב אורות אחרון בסינטגמה","ארוחת ערב חמה בפנים","סינטגמה","","dinner Syntagma Athens",0]]},
+["ערב","🍽️ ארוחת ערב ב-Kalua","—","Stadiou 22, קומה 9 · מלון NYX Esperia","✅ הוזמן. שעה לפי אישור ההזמנה במייל. טלפון: +30 6942886688","Kalua Athens, Stadiou 22",1,[],"https://www.kaluaathens.gr/"]]},
 {d:"2.1",n:"שבת",t:"אקרופוליס וקניות",g:G+"Golden%20Hall%2C%20Marousi%2C%20Greece&waypoints=Acropolis%20of%20Athens%7CKolonaki%2C%20Athens&travelmode=driving",p:[["אקרופוליס",37.9715,23.7267],["קולונאקי",37.978,23.743],["Golden Hall",38.037,23.79]],i:[
 ["בוקר מוקדם","ביקור באקרופוליס וקפה ליד הדירה","השיש מחליק מאוד בגשם. אם גשום, עוברות למוזיאון האקרופוליס המקורה","אקרופוליס / קוקאקי","צמוד לדירה. נעליים לא מחליקות","Acropolis of Athens",1,[1,2,3]],
 ["צהריים–אחה״צ","קניות בבוטיקים בקולונאקי או ליד הים בגליפאדה","בגשם או בקור: Golden Hall או The Mall Athens","קולונאקי / מארוסי / גליפאדה","לבחור לפי מזג האוויר והסגנון","Kolonaki Athens",1],
 ["ערב","מאפים יווניים (מלומקרונו, קוראביידס) וארוחת פרידה","הכול בפנים וחם","קוקאקי / מרכז","","Greek bakery Koukaki Athens",0]]},
-{d:"3.1",n:"ראשון",t:"פרידה וטיסה",g:G+"Athens%20International%20Airport&travelmode=driving",p:[["שדה התעופה",37.9364,23.9445]],i:[
-["בוקר","קפה אחרון, צ׳ק-אאוט ונסיעה לשדה התעופה","קפה סגור קרוב לדירה והסעה מהפתח","קוקאקי","","cafe Koukaki Athens",0]]}];
-var WX=null;
-fetch("https://api.open-meteo.com/v1/forecast?latitude=37.968&longitude=23.728&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FAthens&forecast_days=16").then(function(r){return r.json()}).then(function(j){WX=j.daily;if(!/^#(stop|tour)/.test(location.hash))go()}).catch(function(){});
+{d:"3.1",n:"ראשון",t:"סיור אוכל ושוק",g:G+"Monastiraki%20Square%2C%20Athens&waypoints=Mitropoleos%201%2C%20Athens&travelmode=walking",p:[["מפגש: Mitropoleos 1",37.9757,23.734],["סיום: מונסטיראקי",37.9761,23.7256],["מקדש הפייסטוס",37.9759,23.7219]],i:[
+["08:30","קפה קל ליד הדירה. לא לאכול הרבה לפני הסיור","—","קוקאקי","","cafe Koukaki Athens",0],
+["09:30–13:30 בערך","🥙 סיור אוכל יווני עם טעימות, משקה מקומי וביקור בשוק (מדריך באנגלית)","הסיור מתקיים גם בגשם, להביא מעיל","Mitropoleos 1 → מונסטיראקי","נעליים נוחות. ביום ראשון ייתכן שהשוק המרכזי סגור, כדאי לשאול את המפעיל","Mitropoleos 1, Athens",1,null,"https://gyg.me/A6I98Tu0"],
+["🏛️ אחרי סיור האוכל","סיור מיתולוגי: מקדש הפייסטוס, הנפח של האלים","—","כמה דקות הליכה ממונסטיראקי","בחורף אתרים נסגרים מוקדם, בדקנה שעות וכרטיס","Temple of Hephaestus, Athens",1,[5]],
+["ערב","אריזה והזמנת הסעה לשדה התעופה למחר ב-07:00","אותו דבר","קוקאקי","הטיסה מחר ב-10:00. לוודא שהדירה מוזמנת גם ללילה של 3.1","",0]]},
+{d:"4.1",n:"שני",t:"טיסה הביתה ✈️ 10:00",g:G+"Athens%20International%20Airport&travelmode=driving",p:[["שדה התעופה",37.9364,23.9445]],i:[
+["07:00","צ׳ק-אאוט ויציאה לשדה התעופה (להיות שם עד 08:00)","הסעה מהפתח","קוקאקי → שדה התעופה","בדקנה דרכונים וכרטיסי טיסה","Athens International Airport",1],
+["10:00","✈️ המראה","","שדה התעופה","","",0]]}];
+var WX=null,UPD=null,LAST="";
+function getWX(){fetch("https://api.open-meteo.com/v1/forecast?latitude=37.968&longitude=23.728&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FAthens&forecast_days=16",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j.daily)return;WX=j.daily;UPD=new Date();var x=location.hash,d=x.match(/^#day-([1-7])$/);if(d)dayView(+d[1]-1);else if(!x||x=="#")calHome()}).catch(function(){})}
+getWX();setInterval(getWX,1800000);if(document.addEventListener)document.addEventListener("visibilitychange",function(){if(!document.hidden)getWX()});
+function wsrc(){return '<p class="tip">'+(UPD?"עודכן ב-"+UPD.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"}):"ממתין לתחזית")+' · מקור: Open-Meteo. תחזית ליותר מכמה ימים קדימה עוד יכולה להשתנות. להשוואה: <a target="_blank" rel="noopener" href="https://www.meteo.gr/">meteo.gr</a> · <a target="_blank" rel="noopener" href="https://www.google.com/search?q=weather+Athens">Google</a></p>'}
 function wx(t){if(!WX)return null;var p=t.d.split("."),iso=(p[1]=="12"?"2026-12-":"2027-01-")+("0"+p[0]).slice(-2),k=WX.time.indexOf(iso);if(k<0)return null;var c=WX.weather_code[k];
 return {ic:c==0?"☀️":c<4?"⛅":c<50?"🌫️":c<70?"🌧️":c<80?"❄️":c<85?"🌦️":"⛈️",hi:Math.round(WX.temperature_2m_max[k]),lo:Math.round(WX.temperature_2m_min[k]),r:WX.precipitation_probability_max[k]}}
-function wt(t){var w=wx(t);return w?w.ic+" "+w.lo+"°–"+w.hi+"° · גשם "+w.r+"%":"🌡️ אין תחזית כרגע"}
+function wt(t){var w=wx(t);return w?w.ic+" מקס׳ "+w.hi+"° · מינ׳ "+w.lo+"° · גשם "+w.r+"%":"🌡️ אין תחזית כרגע"}
 function A(u,x,c){return '<a class="btn '+(c||"")+'" target="_blank" rel="noopener" href="'+u+'">'+x+'</a>'}
-function calHome(){stop();app.innerHTML='<h1>🇬🇷 אתונה שלנו</h1><p class="sub">29.12–3.1 · הדירה: Petmeza 8 · גרסה 7</p><div class="cal">'+TRIP.map(function(t,i){return '<a class="card day" href="#day-'+(i+1)+'"><small>יום '+(i+1)+' · '+t.n+'</small><b>'+t.d+'</b><small>'+t.t+'</small><small>'+wt(t)+'</small></a>'}).join("")+'</div><a class="btn gold" href="#tour">🏛️ סיור המיתולוגיה עם הקראה</a>'}
+function calHome(){stop();app.innerHTML='<h1>🇬🇷 אתונה שלנו</h1><p class="sub">29.12–4.1 · הדירה: Petmeza 8 · גרסה 10</p><div class="cal">'+TRIP.map(function(t,i){return '<a class="card day" href="#day-'+(i+1)+'"><small>יום '+(i+1)+' · '+t.n+'</small><b>'+t.d+'</b><small>'+t.t+'</small><small>'+wt(t)+'</small>'+(t.i.some(function(x){return x[7]&&x[7].length})?'<small>🏛️ כולל סיור מיתולוגי</small>':'')+'</a>'}).join("")+'</div><a class="btn gold" href="#tour">🏛️ סיור המיתולוגיה עם הקראה</a>'+wsrc()}
 function dayView(n){stop();var t=TRIP[n],w=wx(t);
-app.innerHTML='<p><a class="back" href="#">→ ללוח הטיול</a></p><h1>יום '+t.n+' '+t.d+'</h1><p class="sub">'+t.t+'</p><div class="card">'+wt(t)+(w&&w.r>=50?'<div class="rain">☔ צפוי גשם, כדאי לעבור לתוכנית החלופית</div>':'')+'</div><div class="card"><div id="dm" dir="ltr" style="height:300px;border-radius:12px;z-index:0"></div><div class="row">'+A(t.g,"🧭 מסלול היום בגוגל מפס")+'</div></div>'+
-t.i.map(function(x){return '<div class="card it"><div class="when">'+x[0]+' · '+x[3]+'</div><h2>'+x[1]+'</h2>'+(x[4]?'<div class="tip">💡 '+x[4]+'</div>':'')+'<div class="rain">☔ אם קר או גשום: '+x[2]+'</div><div class="row">'+(x[5]?A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x[5]),x[6]?"📍 מפה":"🔎 עוד לא בחרנו, חפשי מקום","alt"):'')+(x[7]||[]).map(function(k){return '<a class="btn gold" href="#stop-'+(k+1)+'">🎧 '+S[k].t+'</a>'}).join("")+'</div></div>'}).join("");
+app.innerHTML='<p><a class="back" href="#">→ ללוח הטיול</a></p><h1>יום '+t.n+' '+t.d+'</h1><p class="sub">'+t.t+'</p><div class="card">'+wt(t)+(w&&w.r>=50?'<div class="rain">☔ צפוי גשם, כדאי לעבור לתוכנית החלופית</div>':'')+wsrc()+'</div><div class="card"><div id="dm" dir="ltr" style="height:300px;border-radius:12px;z-index:0"></div><div class="row">'+A(t.g,"🧭 מסלול היום בגוגל מפס")+'</div></div>'+
+t.i.map(function(x){return '<div class="card it"><div class="when">'+x[0]+' · '+x[3]+'</div><h2>'+x[1]+'</h2>'+(x[4]?'<div class="tip">💡 '+x[4]+'</div>':'')+''+(x[2]?''+(x[2]=="—"?"":'<div class="rain">☔ אם קר או גשום: '+x[2]+'</div>')+'':'')+'<div class="row">'+(x[5]?A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x[5]),x[6]?"📍 מפה":"🔎 עוד לא בחרנו, חפשי מקום","alt"):'')+(x[8]?A(x[8],x[8].indexOf("gyg")>0?"🎟️ ההזמנה שלנו":"🌐 לאתר המסעדה","gold"):"")+(x[7]||[]).map(function(k){return '<a class="btn gold" href="#stop-'+(k+1)+'">🎧 '+S[k].t+'</a>'}).join("")+'</div></div>'}).join("");
 dayMap(t)}
 function dayMap(t){var el=document.getElementById("dm");if(!el||typeof L==="undefined"){if(el)el.style.display="none";return}
 var m=L.map(el,{scrollWheelZoom:false}),all=[["🏠 הדירה (מיקום משוער)",HOME[0],HOME[1]]].concat(t.p);tiles(m);
 all.forEach(function(q,k){L.marker([q[1],q[2]],{icon:L.divIcon({className:"",html:'<div class="mk">'+(k?k:"🏠")+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(m).bindPopup(q[0])});
 m.fitBounds(all.map(function(q){return [q[1],q[2]]}),{padding:[30,30],maxZoom:16})}
-function go(){var x=location.hash,s=x.match(/^#stop-([1-6])$/),d=x.match(/^#day-([1-6])$/);if(s)stopView(+s[1]-1);else if(d)dayView(+d[1]-1);else if(x=="#tour")tourHome();else calHome();window.scrollTo(0,0)}
+function go(){var x=location.hash,s=x.match(/^#stop-([1-6])$/),d=x.match(/^#day-([1-7])$/);if(s)stopView(+s[1]-1);else if(d)dayView(+d[1]-1);else if(x=="#tour")tourHome();else calHome();if(!s)LAST=d||x=="#tour"?x:"";window.scrollTo(0,0)}
 window.addEventListener("hashchange",go);
 if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=function(){};
 go();
