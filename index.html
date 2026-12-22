@@ -129,7 +129,7 @@ else if(mode==1){try{ss.pause()}catch(e){}mode=2;setBtn();pm="n";setTimeout(func
 else{if(pm=="n"){try{ss.resume()}catch(e){}mode=1;setBtn();setTimeout(function(){if(mode==1&&!ss.speaking&&!ss.pending)run(text,cur.j,cur.k)},400)}else run(text,cur.j,cur.k)}}
 function run(text,j0,k0){var m=document.getElementById("msg");
 if(!("speechSynthesis" in window)){m.textContent="הדפדפן לא תומך בהקראה. אפשר לקרוא את הסיפור בכתב.";return}
-try{speechSynthesis.cancel()}catch(e){}
+try{speechSynthesis.cancel();speechSynthesis.resume()}catch(e){}
 var my=++tok,segs=text.split("|"),els=document.querySelectorAll("#st p");mode=1;playing=true;setBtn();
 var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^he/i.test(x.lang)})[0];
 m.textContent=v?"":"לא נמצא קול עברי במכשיר. אם אין שמע, הוסיפנה קול עברי בהגדרות ההקראה.";
@@ -149,7 +149,7 @@ function initMap(){var el=document.getElementById("map"),sv=document.querySelect
 function fb(){if(el)el.style.display="none";if(sv)sv.style.display="block"}
 if(typeof L==="undefined"||!el){fb();return}
 try{var map=L.map(el,{scrollWheelZoom:false}).setView([37.9715,23.7267],16);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+var cl=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:"© OpenStreetMap © CARTO"}).addTo(map),sw=false;cl.on("tileerror",function(){if(sw)return;sw=true;map.removeLayer(cl);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,referrerPolicy:"origin",attribution:"© OpenStreetMap"}).addTo(map)});
 var pts=S.map(function(s){return [s.la,s.lo]});L.polyline(pts,{color:"#b8872b",weight:4,dashArray:"8 6"}).addTo(map);
 S.forEach(function(s,i){L.marker([s.la,s.lo],{icon:L.divIcon({className:"",html:'<div class="mk">'+(i+1)+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map).bindPopup('<b>'+s.t+'</b><br><a href="#stop-'+(i+1)+'">לסיפור ◀</a>')});
 map.fitBounds(pts,{padding:[30,30]});
@@ -158,7 +158,7 @@ lc.onclick=function(){map.locate({setView:true,maxZoom:17})};
 map.on("locationfound",function(e){if(me)map.removeLayer(me);me=L.circleMarker(e.latlng,{radius:8,color:"#fff",fillColor:"#2a7de1",fillOpacity:1,weight:3}).addTo(map)});
 map.on("locationerror",function(){lc.textContent="📍 לא הצלחתי לאתר, בדקי הרשאות מיקום"});
 setTimeout(function(){map.invalidateSize();var p=el.querySelector(".leaflet-pane");if(!p||getComputedStyle(p).position!=="absolute")fb()},300)}catch(e){fb()}}
-function stop(){tok++;mode=0;playing=false;try{speechSynthesis.cancel()}catch(e){}setBtn()}
+function stop(){tok++;mode=0;playing=false;try{speechSynthesis.resume()}catch(e){}try{speechSynthesis.cancel()}catch(e){}setBtn()}
 function play(text){var m=document.getElementById("msg");
 if(!("speechSynthesis" in window)){m.textContent="הדפדפן שלכם לא תומך בהקראה. אפשר לקרוא את הסיפור בכתב.";return}
 stop();var my=++tok,parts=text.match(/[^.!?]+[.!?]*/g)||[text];playing=true;setBtn();
