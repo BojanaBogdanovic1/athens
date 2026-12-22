@@ -37,11 +37,12 @@ svg.map{width:100%;height:auto;display:block;border-radius:12px;background:var(-
 .hl{background:color-mix(in srgb,var(--gold) 35%,transparent);border-radius:4px}
 .tip{color:var(--mut);font-size:.9rem}
 a.back{color:var(--acc);text-decoration:none;font-weight:600}
+#map{height:340px;border-radius:12px;z-index:0}.mk{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;border:2px solid #fff;display:grid;place-items:center;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.4)}.leaflet-popup-content{direction:rtl;text-align:right;font-family:inherit}.ph{width:100%;height:auto;max-height:240px;object-fit:cover;border-radius:12px;display:block}.hero .cr{font-size:.72rem;color:var(--mut)}.hero .cr a{color:var(--acc);background:none;padding:0;font-size:.72rem}
 .fx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.fx div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.85rem;line-height:1.4}.fx b{display:block;color:var(--gold);font-size:.75rem}.star{background:color-mix(in srgb,var(--gold) 16%,var(--bg));border:1.5px solid var(--gold);border-radius:12px;padding:8px 10px;margin:8px 0;font-size:.88rem}.star b{display:block;margin-bottom:4px}.sr{padding:5px 0;border-top:1px dashed var(--line)}.sr span{display:block}.sr span+span{color:var(--mut)}.story p.look{background:color-mix(in srgb,var(--acc) 15%,transparent);border-radius:8px;padding:4px 8px}.story p.on{outline:2px solid var(--gold);border-radius:8px}
 .fx .w2{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 15%,var(--bg));font-size:.95rem}
 .hero{border-radius:12px;padding:14px;color:#fff;text-align:center}.hero .big{font-size:3rem;line-height:1.1}.hb{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.hb a{background:rgba(0,0,0,.4);color:#fff;border-radius:99px;padding:7px 13px;text-decoration:none;font-size:.88rem;font-weight:600}.src{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.src a{font-size:.82rem;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--acc);text-decoration:none;background:var(--bg)}.story a{color:var(--acc);font-weight:600}
 </style>
-</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script></head>
 <body>
 <div class="w" id="app"></div>
 <script>
@@ -106,16 +107,16 @@ function home(){stop();
 var pins=S.map(function(s,i){var p=px(s);return '<g class="pin" data-i="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="15"/><text x="'+p[0]+'" y="'+(p[1]+5)+'">'+(i+1)+'</text></g>'}).join("");
 var pts=S.map(function(s){return px(s).join(",")}).join(" ");
 app.innerHTML='<h1>אתונה המיתולוגית</h1><p class="sub">סיור הליכה של כשעתיים · 6 תחנות · סיפורים להאזנה</p>'+
-'<div class="card"><svg class="map" viewBox="0 0 420 300" role="img" aria-label="מפה סכמטית של התחנות"><text x="410" y="292" font-size="10" fill="var(--mut)" text-anchor="end">מפה סכמטית, לפי מיקום יחסי</text><polyline points="'+pts+'" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="7 5"/>'+pins+'</svg>'+
+'<div class="card"><div id="map" dir="ltr"></div><svg class="map" style="display:none" viewBox="0 0 420 300" role="img" aria-label="מפה סכמטית של התחנות"><text x="410" y="292" font-size="10" fill="var(--mut)" text-anchor="end">מפה סכמטית, לפי מיקום יחסי</text><polyline points="'+pts+'" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="7 5"/>'+pins+'</svg>'+
 '<div class="row"><a class="btn" target="_blank" rel="noopener" href="'+route+'">🧭 המסלול בגוגל מפס</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/@37.9715,23.7267,16z/data=!3m1!1e3">🛰️ מבט לוויין על האזור</a><button class="btn gold" data-i="0">▶ תחילת הסיור</button></div></div>'+
 '<div class="card">'+S.map(function(s,i){return '<div class="stop" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div><h2>'+s.t+'</h2><small>'+s.tag+' · כ-'+s.min+' דקות</small></div></div>'}).join("")+'<p class="tip">סך הכול כ-100 דקות באתרים ועוד כ-20 דקות הליכה בין התחנות.</p></div>';
-app.querySelectorAll("[data-i]").forEach(function(e){e.onclick=function(){location.hash="stop-"+(+e.dataset.i+1)}})}
+app.querySelectorAll("[data-i]").forEach(function(e){e.onclick=function(){location.hash="stop-"+(+e.dataset.i+1)}});initMap()}
 function stopView(i){stop();var s=S[i],paras=s.x.split("|");
 var n=i<5?'<button class="btn alt" id="nx">התחנה הבאה ◀</button>':'';
 app.innerHTML='<p><a class="back" href="#">→ חזרה למפה</a></p>'+'<div class="card" style="padding:10px">'+hero(i)+'<h1 style="margin-top:10px">'+(i+1)+'. '+s.t+'</h1><div class="chips"><span class="chip">'+s.tag+'</span><span class="chip">כ-'+s.min+' דקות</span></div>'+
 ''+star(i)+facts(i)+'<div class="row" style="margin-top:0"><button class="btn gold" id="pl">🎧 האזנה לסיפור</button><a class="btn alt" target="_blank" rel="noopener" href="'+gm(s)+'">📍 גוגל מפס</a>'+n+'</div>'+
 '<div class="story" id="st">'+paras.map(function(p){var l=p.charAt(0)=="~";return '<p'+(l?' class="look"':'')+'>'+(l?'👀 ':'')+lk(i,l?p.slice(1):p)+'</p>'}).join("")+'</div>'+srcs(i)+'<p class="tip">💡 '+s.tip+'</p><p class="tip" id="msg">👆 לחצי על פסקה כדי להקשיב מנקודה זו. 🔇 אין קול? הסיפור כתוב למעלה, ובדקנה שהטלפון לא במצב שקט.</p></div>';
-document.getElementById("pl").onclick=function(){ctl(s.x)};
+document.getElementById("pl").onclick=function(){ctl(s.x)};loadPhoto(i);
 document.querySelectorAll("#st p").forEach(function(e,j){e.onclick=function(ev){if(ev.target.closest("a"))return;run(s.x,j,0)}});if(i<5)document.getElementById("nx").onclick=function(){location.hash="stop-"+(i+2)}}
 var playing=false;
 var mode=0,cur={j:0,k:0};
@@ -139,6 +140,24 @@ clr();if(els[j]){els[j].classList.add("on");els[j].scrollIntoView({block:"neares
 (function nx(k){if(my!==tok)return;if(k>=parts.length){seg(j+1,0);return}cur.j=j;cur.k=k;
 var u=new SpeechSynthesisUtterance(parts[k].trim());u.lang="he-IL";if(v)u.voice=v;u.rate=.95;u.onend=function(){nx(k+1)};speechSynthesis.speak(u)})(k)}
 setTimeout(function(){seg(j0,k0)},80)}
+var WK=["Temple_of_Olympian_Zeus,_Athens","Theatre_of_Dionysus","Parthenon","Erechtheion","Areopagus","Temple_of_Hephaestus"];
+function loadPhoto(i){var h=document.querySelector(".hero");if(!h||!window.fetch)return;
+fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(WK[i])).then(function(r){return r.json()}).then(function(d){var th=d.thumbnail&&d.thumbnail.source;if(!th)return;var big=th.replace(/\/\d+px-/,"/800px-"),im=new Image();
+im.onload=function(){var b=h.querySelector(".big");if(b)b.remove();h.style.background="none";h.style.padding="0";im.className="ph";im.alt=S[i].t;h.insertBefore(im,h.firstChild);var c=document.createElement("div");c.className="cr";c.innerHTML='תמונה: <a target="_blank" rel="noopener" href="'+d.content_urls.desktop.page+'">ויקיפדיה / Wikimedia Commons</a>';h.appendChild(c)};
+im.onerror=function(){if(im.src!==th)im.src=th};im.src=big}).catch(function(){})}
+function initMap(){var el=document.getElementById("map"),sv=document.querySelector("svg.map");
+function fb(){if(el)el.style.display="none";if(sv)sv.style.display="block"}
+if(typeof L==="undefined"||!el){fb();return}
+try{var map=L.map(el,{scrollWheelZoom:false}).setView([37.9715,23.7267],16);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+var pts=S.map(function(s){return [s.la,s.lo]});L.polyline(pts,{color:"#b8872b",weight:4,dashArray:"8 6"}).addTo(map);
+S.forEach(function(s,i){L.marker([s.la,s.lo],{icon:L.divIcon({className:"",html:'<div class="mk">'+(i+1)+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map).bindPopup('<b>'+s.t+'</b><br><a href="#stop-'+(i+1)+'">לסיפור ◀</a>')});
+map.fitBounds(pts,{padding:[30,30]});
+var row=document.querySelector(".row"),lc=document.createElement("button"),me=null;lc.className="btn alt";lc.textContent="📍 איתור המיקום שלי";if(row)row.appendChild(lc);
+lc.onclick=function(){map.locate({setView:true,maxZoom:17})};
+map.on("locationfound",function(e){if(me)map.removeLayer(me);me=L.circleMarker(e.latlng,{radius:8,color:"#fff",fillColor:"#2a7de1",fillOpacity:1,weight:3}).addTo(map)});
+map.on("locationerror",function(){lc.textContent="📍 לא הצלחתי לאתר, בדקי הרשאות מיקום"});
+setTimeout(function(){map.invalidateSize();var p=el.querySelector(".leaflet-pane");if(!p||getComputedStyle(p).position!=="absolute")fb()},300)}catch(e){fb()}}
 function stop(){tok++;mode=0;playing=false;try{speechSynthesis.cancel()}catch(e){}setBtn()}
 function play(text){var m=document.getElementById("msg");
 if(!("speechSynthesis" in window)){m.textContent="הדפדפן שלכם לא תומך בהקראה. אפשר לקרוא את הסיפור בכתב.";return}
