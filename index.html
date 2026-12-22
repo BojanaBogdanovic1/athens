@@ -106,7 +106,7 @@ return '<svg class="art" viewBox="0 0 400 170" role="img" aria-label="'+s.t+'"><
 function home(){stop();
 var pins=S.map(function(s,i){var p=px(s);return '<g class="pin" data-i="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="15"/><text x="'+p[0]+'" y="'+(p[1]+5)+'">'+(i+1)+'</text></g>'}).join("");
 var pts=S.map(function(s){return px(s).join(",")}).join(" ");
-app.innerHTML='<h1>אתונה המיתולוגית</h1><p class="sub">סיור הליכה של כשעתיים · 6 תחנות · סיפורים להאזנה</p>'+
+app.innerHTML='<h1>אתונה המיתולוגית</h1><p class="sub">סיור הליכה של כשעתיים · 6 תחנות · סיפורים להאזנה · גרסה 5</p>'+
 '<div class="card"><div id="map" dir="ltr"></div><svg class="map" style="display:none" viewBox="0 0 420 300" role="img" aria-label="מפה סכמטית של התחנות"><text x="410" y="292" font-size="10" fill="var(--mut)" text-anchor="end">מפה סכמטית, לפי מיקום יחסי</text><polyline points="'+pts+'" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="7 5"/>'+pins+'</svg>'+
 '<div class="row"><a class="btn" target="_blank" rel="noopener" href="'+route+'">🧭 המסלול בגוגל מפס</a><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/@37.9715,23.7267,16z/data=!3m1!1e3">🛰️ מבט לוויין על האזור</a><button class="btn gold" data-i="0">▶ תחילת הסיור</button></div></div>'+
 '<div class="card">'+S.map(function(s,i){return '<div class="stop" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div><h2>'+s.t+'</h2><small>'+s.tag+' · כ-'+s.min+' דקות</small></div></div>'}).join("")+'<p class="tip">סך הכול כ-100 דקות באתרים ועוד כ-20 דקות הליכה בין התחנות.</p></div>';
@@ -145,9 +145,11 @@ function loadPhoto(i){var h=document.querySelector(".hero");if(!h||!window.fetch
 fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(WK[i])).then(function(r){return r.json()}).then(function(d){var th=d.thumbnail&&d.thumbnail.source;if(!th)return;var big=th.replace(/\/\d+px-/,"/800px-"),im=new Image();
 im.onload=function(){var b=h.querySelector(".big");if(b)b.remove();h.style.background="none";h.style.padding="0";im.className="ph";im.alt=S[i].t;h.insertBefore(im,h.firstChild);var c=document.createElement("div");c.className="cr";c.innerHTML='תמונה: <a target="_blank" rel="noopener" href="'+d.content_urls.desktop.page+'">ויקיפדיה / Wikimedia Commons</a>';h.appendChild(c)};
 im.onerror=function(){if(im.src!==th)im.src=th};im.src=big}).catch(function(){})}
+function loadL(cb){var c=document.createElement("link");c.rel="stylesheet";c.href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js";s.onload=cb;s.onerror=cb;document.head.appendChild(s)}
 function initMap(){var el=document.getElementById("map"),sv=document.querySelector("svg.map");
-function fb(){if(el)el.style.display="none";if(sv)sv.style.display="block"}
-if(typeof L==="undefined"||!el){fb();return}
+function fb(r){if(el)el.style.display="none";if(sv){sv.style.display="block";if(!document.getElementById("mf")){var d=document.createElement("p");d.id="mf";d.className="tip";d.textContent="⚠️ המפה האינטראקטיבית לא נטענה ("+(r||"")+")";sv.parentNode.insertBefore(d,sv.nextSibling)}}}
+if(typeof L==="undefined"&&el&&!initMap.t){initMap.t=1;loadL(initMap);return}
+if(typeof L==="undefined"||!el){fb("L");return}
 try{var map=L.map(el,{scrollWheelZoom:false}).setView([37.9715,23.7267],16);
 var cl=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:"© OpenStreetMap © CARTO"}).addTo(map),sw=false;cl.on("tileerror",function(){if(sw)return;sw=true;map.removeLayer(cl);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,referrerPolicy:"origin",attribution:"© OpenStreetMap"}).addTo(map)});
 var pts=S.map(function(s){return [s.la,s.lo]});L.polyline(pts,{color:"#b8872b",weight:4,dashArray:"8 6"}).addTo(map);
@@ -157,7 +159,7 @@ var row=document.querySelector(".row"),lc=document.createElement("button"),me=nu
 lc.onclick=function(){map.locate({setView:true,maxZoom:17})};
 map.on("locationfound",function(e){if(me)map.removeLayer(me);me=L.circleMarker(e.latlng,{radius:8,color:"#fff",fillColor:"#2a7de1",fillOpacity:1,weight:3}).addTo(map)});
 map.on("locationerror",function(){lc.textContent="📍 לא הצלחתי לאתר, בדקי הרשאות מיקום"});
-setTimeout(function(){map.invalidateSize();var p=el.querySelector(".leaflet-pane");if(!p||getComputedStyle(p).position!=="absolute")fb()},300)}catch(e){fb()}}
+setTimeout(function(){map.invalidateSize();var p=el.querySelector(".leaflet-pane");if(!p||getComputedStyle(p).position!=="absolute")fb("css")},300)}catch(e){fb(e.message)}}
 function stop(){tok++;mode=0;playing=false;try{speechSynthesis.resume()}catch(e){}try{speechSynthesis.cancel()}catch(e){}setBtn()}
 function play(text){var m=document.getElementById("msg");
 if(!("speechSynthesis" in window)){m.textContent="הדפדפן שלכם לא תומך בהקראה. אפשר לקרוא את הסיפור בכתב.";return}
