@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>אתונה המיתולוגית – סיור של שעתיים</title>
-<meta name="claude:search" content="מדריך סיור הליכה באתונה בעברית של כשעתיים. מפה עם שישה אתרים הקשורים למיתולוגיה היוונית, קישור לגוגל מפס, ולכל אתר סיפור שאפשר להאזין לו כמו מדריך סיורים. עיצוב כהה ובהיר בגווני תכלת וזהב.">
+<title>אתונה שלנו 🇬🇷 29.12–4.1</title>
+<meta name="description" content="לוח הטיול שלנו: מה עושות כל יום, מזג אוויר, מפות וסיור מיתולוגי עם הקראה.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="אתונה שלנו 🇬🇷 29.12–4.1">
+<meta property="og:description" content="לוח הטיול שלנו: מה עושות כל יום, מזג אוויר, מפות וסיור מיתולוגי עם הקראה.">
+<meta property="og:url" content="https://bojanabogdanovic1.github.io/athens/">
+<meta name="claude:search" content="לוח טיול בעברית לאתונה: ימים, שעות ופעילויות שאפשר לערוך, מזג אוויר ומפות. כולל סיור מיתולוגי עם הקראה.">
 <style>
 :root{--bg:#f7f3ea;--card:#fff;--ink:#1d2a3a;--mut:#5c6878;--acc:#1f5f8b;--gold:#b8872b;--line:#e3dccb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--card:#18222f;--ink:#eef1f5;--mut:#9aa7b8;--acc:#6db6e6;--gold:#e0b25a;--line:#2a3646}}
@@ -223,7 +228,7 @@ function wx(t){if(!WX)return null;var p=t.d.split("."),iso=(p[1]=="12"?"2026-12-
 return {ic:c==0?"☀️":c<4?"⛅":c<50?"🌫️":c<70?"🌧️":c<80?"❄️":c<85?"🌦️":"⛈️",hi:Math.round(WX.temperature_2m_max[k]),lo:Math.round(WX.temperature_2m_min[k]),r:WX.precipitation_probability_max[k]}}
 function wt(t){var w=wx(t);return w?w.ic+" מקס׳ "+w.hi+"° · מינ׳ "+w.lo+"° · גשם "+w.r+"%":"🌡️ אין תחזית כרגע"}
 function A(u,x,c){return '<a class="btn '+(c||"")+'" target="_blank" rel="noopener" href="'+u+'">'+x+'</a>'}
-function calHome(){stop();app.innerHTML='<h1>🇬🇷 אתונה שלנו</h1><p class="sub">29.12–4.1 · הדירה: Petmeza 8 · גרסה 11</p><div class="cal">'+TRIP.map(function(t,i){return '<a class="card day" href="#day-'+(i+1)+'"><small>יום '+(i+1)+' · '+t.n+'</small><b>'+t.d+'</b><small>'+t.t+'</small><small>'+wt(t)+'</small>'+(t.i.some(function(x){return x[7]&&x[7].length})?'<small>🏛️ כולל סיור מיתולוגי</small>':'')+'</a>'}).join("")+'</div><div class="row">'+A("https://maps.app.goo.gl/8jYVvsWNXR5xBKnB7","🗺️ המפה שלנו עם כל הנקודות")+'<a class="btn gold" href="#tour">🏛️ סיור המיתולוגיה עם הקראה</a><button class="btn alt" id="sh">📤 שיתוף הלוז</button><button class="btn alt" id="rs">↩️ חזרה ללוז המקורי</button></div>'+wsrc();bindHome()}
+function calHome(){stop();app.innerHTML='<h1>🇬🇷 אתונה שלנו</h1><p class="sub">29.12–4.1 · הדירה: Petmeza 8 · גרסה 12</p><div class="cal">'+TRIP.map(function(t,i){return '<a class="card day" href="#day-'+(i+1)+'"><small>יום '+(i+1)+' · '+t.n+'</small><b>'+t.d+'</b><small>'+t.t+'</small><small>'+wt(t)+'</small>'+(t.i.some(function(x){return x[7]&&x[7].length})?'<small>🏛️ כולל סיור מיתולוגי</small>':'')+'</a>'}).join("")+'</div><div class="row">'+A("https://maps.app.goo.gl/8jYVvsWNXR5xBKnB7","🗺️ המפה שלנו עם כל הנקודות")+'<a class="btn gold" href="#tour">🏛️ סיור המיתולוגיה עם הקראה</a><button class="btn alt" id="sh">📤 שיתוף הלוז</button><button class="btn alt" id="rs">↩️ חזרה ללוז המקורי</button></div>'+wsrc();bindHome()}
 function twice(b,fn){b.onclick=function(){if(b.dataset.ok){fn();return}b.dataset.ok=1;b.textContent="בטוחה? לחצי שוב"}}
 function bindHome(){var sh=document.getElementById("sh"),rs=document.getElementById("rs");if(!sh||!rs)return;
 sh.onclick=function(){var u=location.origin+location.pathname+"#share="+btoa(unescape(encodeURIComponent(JSON.stringify(data()))));
