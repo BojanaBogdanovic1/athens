@@ -42,6 +42,7 @@ a.back{color:var(--acc);text-decoration:none;font-weight:600}
 .fx .w2{grid-column:1/-1;background:color-mix(in srgb,var(--acc) 15%,var(--bg));font-size:.95rem}
 .hero{border-radius:12px;padding:14px;color:#fff;text-align:center}.hero .big{font-size:3rem;line-height:1.1}.hb{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.hb a{background:rgba(0,0,0,.4);color:#fff;border-radius:99px;padding:7px 13px;text-decoration:none;font-size:.88rem;font-weight:600}.src{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.src a{font-size:.82rem;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--acc);text-decoration:none;background:var(--bg)}.story a{color:var(--acc);font-weight:600}
 .cal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.day{display:block;text-decoration:none;color:var(--ink);margin:0;padding:12px}.day b{display:block;color:var(--acc);font-size:1.3rem}.day small{display:block;color:var(--mut);line-height:1.4}.it h2{margin-bottom:2px}.when{color:var(--gold);font-weight:700;font-size:.85rem}.it .btn{padding:7px 12px;font-size:.9rem}.rain{font-size:.9rem;background:var(--bg);border-radius:10px;padding:6px 10px;margin-top:6px}
+#ed label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:6px}#ed input{display:block;width:100%;font:inherit;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}select.btn{max-width:100%}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script></head>
 <body>
@@ -207,24 +208,55 @@ var TRIP=[
 {d:"4.1",n:"שני",t:"טיסה הביתה ✈️ 10:00",g:G+"Athens%20International%20Airport&travelmode=driving",p:[["שדה התעופה",37.9364,23.9445]],i:[
 ["07:00","צ׳ק-אאוט ויציאה לשדה התעופה (להיות שם עד 08:00)","הסעה מהפתח","קוקאקי → שדה התעופה","בדקנה דרכונים וכרטיסי טיסה","Athens International Airport",1],
 ["10:00","✈️ המראה","","שדה התעופה","","",0]]}];
+var KEY="athens-items-v1",INCOMING=null,EDIT=false,DEF=JSON.stringify(TRIP.map(function(t){return t.i}));
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+function clean(a){if(!Array.isArray(a)||a.length!==TRIP.length)return null;return a.map(function(d){return (Array.isArray(d)?d:[]).filter(Array.isArray).map(function(x){var o=[0,1,2,3,4,5].map(function(k){return String(x[k]||"")});o.push(x[6]?1:0,(Array.isArray(x[7])?x[7]:[]).filter(function(k){return Number.isInteger(k)&&k>=0&&k<6}),/^https:\/\//.test(x[8]||"")?String(x[8]):"");return o})})}
+function apply(a){TRIP.forEach(function(t,i){t.i=a[i]})}
+function data(){return TRIP.map(function(t){return t.i})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data()))}catch(e){}}
+try{var sv0=clean(JSON.parse(localStorage.getItem(KEY)));if(sv0)apply(sv0)}catch(e){}
 var WX=null,UPD=null,LAST="";
-function getWX(){fetch("https://api.open-meteo.com/v1/forecast?latitude=37.968&longitude=23.728&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FAthens&forecast_days=16",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j.daily)return;WX=j.daily;UPD=new Date();var x=location.hash,d=x.match(/^#day-([1-7])$/);if(d)dayView(+d[1]-1);else if(!x||x=="#")calHome()}).catch(function(){})}
+function getWX(){fetch("https://api.open-meteo.com/v1/forecast?latitude=37.968&longitude=23.728&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FAthens&forecast_days=16",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(!j.daily)return;WX=j.daily;UPD=new Date();var x=location.hash,d=x.match(/^#day-([1-7])$/);if(document.getElementById("ed"))return;if(d)dayView(+d[1]-1);else if(!x||x=="#")calHome()}).catch(function(){})}
 getWX();setInterval(getWX,1800000);if(document.addEventListener)document.addEventListener("visibilitychange",function(){if(!document.hidden)getWX()});
 function wsrc(){return '<p class="tip">'+(UPD?"עודכן ב-"+UPD.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"}):"ממתין לתחזית")+' · מקור: Open-Meteo. תחזית ליותר מכמה ימים קדימה עוד יכולה להשתנות. להשוואה: <a target="_blank" rel="noopener" href="https://www.meteo.gr/">meteo.gr</a> · <a target="_blank" rel="noopener" href="https://www.google.com/search?q=weather+Athens">Google</a></p>'}
 function wx(t){if(!WX)return null;var p=t.d.split("."),iso=(p[1]=="12"?"2026-12-":"2027-01-")+("0"+p[0]).slice(-2),k=WX.time.indexOf(iso);if(k<0)return null;var c=WX.weather_code[k];
 return {ic:c==0?"☀️":c<4?"⛅":c<50?"🌫️":c<70?"🌧️":c<80?"❄️":c<85?"🌦️":"⛈️",hi:Math.round(WX.temperature_2m_max[k]),lo:Math.round(WX.temperature_2m_min[k]),r:WX.precipitation_probability_max[k]}}
 function wt(t){var w=wx(t);return w?w.ic+" מקס׳ "+w.hi+"° · מינ׳ "+w.lo+"° · גשם "+w.r+"%":"🌡️ אין תחזית כרגע"}
 function A(u,x,c){return '<a class="btn '+(c||"")+'" target="_blank" rel="noopener" href="'+u+'">'+x+'</a>'}
-function calHome(){stop();app.innerHTML='<h1>🇬🇷 אתונה שלנו</h1><p class="sub">29.12–4.1 · הדירה: Petmeza 8 · גרסה 10</p><div class="cal">'+TRIP.map(function(t,i){return '<a class="card day" href="#day-'+(i+1)+'"><small>יום '+(i+1)+' · '+t.n+'</small><b>'+t.d+'</b><small>'+t.t+'</small><small>'+wt(t)+'</small>'+(t.i.some(function(x){return x[7]&&x[7].length})?'<small>🏛️ כולל סיור מיתולוגי</small>':'')+'</a>'}).join("")+'</div><a class="btn gold" href="#tour">🏛️ סיור המיתולוגיה עם הקראה</a>'+wsrc()}
+function calHome(){stop();app.innerHTML='<h1>🇬🇷 אתונה שלנו</h1><p class="sub">29.12–4.1 · הדירה: Petmeza 8 · גרסה 11</p><div class="cal">'+TRIP.map(function(t,i){return '<a class="card day" href="#day-'+(i+1)+'"><small>יום '+(i+1)+' · '+t.n+'</small><b>'+t.d+'</b><small>'+t.t+'</small><small>'+wt(t)+'</small>'+(t.i.some(function(x){return x[7]&&x[7].length})?'<small>🏛️ כולל סיור מיתולוגי</small>':'')+'</a>'}).join("")+'</div><div class="row">'+A("https://maps.app.goo.gl/8jYVvsWNXR5xBKnB7","🗺️ המפה שלנו עם כל הנקודות")+'<a class="btn gold" href="#tour">🏛️ סיור המיתולוגיה עם הקראה</a><button class="btn alt" id="sh">📤 שיתוף הלוז</button><button class="btn alt" id="rs">↩️ חזרה ללוז המקורי</button></div>'+wsrc();bindHome()}
+function twice(b,fn){b.onclick=function(){if(b.dataset.ok){fn();return}b.dataset.ok=1;b.textContent="בטוחה? לחצי שוב"}}
+function bindHome(){var sh=document.getElementById("sh"),rs=document.getElementById("rs");if(!sh||!rs)return;
+sh.onclick=function(){var u=location.origin+location.pathname+"#share="+btoa(unescape(encodeURIComponent(JSON.stringify(data()))));
+if(navigator.share)navigator.share({title:"הלוז שלנו באתונה",url:u}).catch(function(){});else navigator.clipboard.writeText(u).then(function(){sh.textContent="✅ הלינק הועתק"},function(){sh.textContent="לא הצלחתי להעתיק"})};
+twice(rs,function(){apply(JSON.parse(DEF));try{localStorage.removeItem(KEY)}catch(e){}calHome()});
+if(INCOMING){app.insertAdjacentHTML("afterbegin",'<div class="card">📬 קיבלת לוז מעודכן. לטעון אותו במקום הלוז שבמכשיר?<div class="row"><button class="btn gold" id="yes">טעינה</button><button class="btn alt" id="no">לא</button></div></div>');
+document.getElementById("yes").onclick=function(){apply(INCOMING);INCOMING=null;save();calHome()};document.getElementById("no").onclick=function(){INCOMING=null;calHome()}}}
+function card(x,k,n){var st=(x[7]||[]).map(function(j){return '<a class="btn gold" href="#stop-'+(j+1)+'">🎧 '+S[j].t+'</a>'}).join("");
+return '<div class="card it"><div class="when">'+esc(x[0])+(x[3]?' · '+esc(x[3]):'')+'</div><h2>'+esc(x[1])+'</h2>'+(x[4]?'<div class="tip">💡 '+esc(x[4])+'</div>':'')+(x[2]&&x[2]!="—"?'<div class="rain">☔ אם קר או גשום: '+esc(x[2])+'</div>':'')+
+'<div class="row">'+(x[5]?A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x[5]),x[6]?"📍 מפה":"🔎 עוד לא בחרנו, חפשי מקום","alt"):'')+(x[8]?A(esc(x[8]),x[8].indexOf("gyg")>0?"🎟️ ההזמנה שלנו":"🌐 לאתר","gold"):'')+st+'</div>'+
+(EDIT?'<div class="row" data-k="'+k+'"><button class="btn alt" data-a="up">⬆️</button><button class="btn alt" data-a="down">⬇️</button><button class="btn alt" data-a="edit">✏️ עריכה</button><select class="btn alt" data-a="move"><option value="">העברה ליום…</option>'+TRIP.map(function(t,i){return i==n?'':'<option value="'+i+'">'+t.n+' '+t.d+'</option>'}).join("")+'</select><button class="btn alt" data-a="del">🗑️</button></div>':'')+'</div>'}
+function form(n,k){var x=k<0?["","","","","","",0,[],""]:TRIP[n].i[k],old=document.getElementById("ed");if(old)old.remove();
+var F=[["שעה",0],["מה עושים",1],["איפה",3],["הערה",4],["חלופה לגשם",2],["מקום לחיפוש במפה",5]];
+var d=document.createElement("div");d.id="ed";d.className="card";d.innerHTML=F.map(function(f){return '<label>'+f[0]+'<input data-f="'+f[1]+'" value="'+esc(x[f[1]])+'"></label>'}).join("")+'<div class="row"><button class="btn gold" id="ok">שמירה</button><button class="btn alt" id="cx">ביטול</button></div>';
+app.appendChild(d);d.scrollIntoView({block:"center"});
+document.getElementById("cx").onclick=function(){d.remove()};
+document.getElementById("ok").onclick=function(){var y=x.slice(),was=y[5];d.querySelectorAll("input").forEach(function(e){y[+e.dataset.f]=e.value.trim()});if(!y[1]){d.querySelector('[data-f="1"]').focus();return}if(y[5]!==was)y[6]=y[5]?1:0;if(k<0)TRIP[n].i.push(y);else TRIP[n].i[k]=y;save();redraw(n)}}
+function redraw(n){var y=window.scrollY;dayView(n);window.scrollTo(0,y)}
 function dayView(n){stop();var t=TRIP[n],w=wx(t);
-app.innerHTML='<p><a class="back" href="#">→ ללוח הטיול</a></p><h1>יום '+t.n+' '+t.d+'</h1><p class="sub">'+t.t+'</p><div class="card">'+wt(t)+(w&&w.r>=50?'<div class="rain">☔ צפוי גשם, כדאי לעבור לתוכנית החלופית</div>':'')+wsrc()+'</div><div class="card"><div id="dm" dir="ltr" style="height:300px;border-radius:12px;z-index:0"></div><div class="row">'+A(t.g,"🧭 מסלול היום בגוגל מפס")+'</div></div>'+
-t.i.map(function(x){return '<div class="card it"><div class="when">'+x[0]+' · '+x[3]+'</div><h2>'+x[1]+'</h2>'+(x[4]?'<div class="tip">💡 '+x[4]+'</div>':'')+''+(x[2]?''+(x[2]=="—"?"":'<div class="rain">☔ אם קר או גשום: '+x[2]+'</div>')+'':'')+'<div class="row">'+(x[5]?A("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(x[5]),x[6]?"📍 מפה":"🔎 עוד לא בחרנו, חפשי מקום","alt"):'')+(x[8]?A(x[8],x[8].indexOf("gyg")>0?"🎟️ ההזמנה שלנו":"🌐 לאתר המסעדה","gold"):"")+(x[7]||[]).map(function(k){return '<a class="btn gold" href="#stop-'+(k+1)+'">🎧 '+S[k].t+'</a>'}).join("")+'</div></div>'}).join("");
-dayMap(t)}
+app.innerHTML='<p><a class="back" href="#">→ ללוח הטיול</a></p><h1>יום '+t.n+' '+t.d+'</h1><p class="sub">'+t.t+'</p><div class="card">'+wt(t)+(w&&w.r>=50?'<div class="rain">☔ צפוי גשם, כדאי לעבור לתוכנית החלופית</div>':'')+wsrc()+'</div><div class="card"><div id="dm" dir="ltr" style="height:300px;border-radius:12px;z-index:0"></div><div class="row">'+A(t.g,"🧭 מסלול היום בגוגל מפס")+'<button class="btn alt" id="em">'+(EDIT?"✅ סיום עריכה":"✏️ עריכת הלוז")+'</button></div></div>'+
+t.i.map(function(x,k){return card(x,k,n)}).join("")+'<div class="row"><button class="btn gold" id="add">➕ הוספת פעילות</button></div>';
+dayMap(t);
+var em=document.getElementById("em");if(em)em.onclick=function(){EDIT=!EDIT;redraw(n)};var ad=document.getElementById("add");if(ad)ad.onclick=function(){form(n,-1)};
+app.querySelectorAll("[data-a]").forEach(function(b){var k=+b.parentNode.dataset.k,a=b.dataset.a,l=t.i;
+function done(){save();redraw(n)}
+if(a=="move")b.onchange=function(){if(b.value!==""){TRIP[+b.value].i.push(l.splice(k,1)[0]);done()}};
+else if(a=="del")twice(b,function(){l.splice(k,1);done()});
+else b.onclick=function(){if(a=="edit"){form(n,k);return}var j=a=="up"?k-1:k+1;if(j<0||j>=l.length)return;var z=l[k];l[k]=l[j];l[j]=z;done()}})}
 function dayMap(t){var el=document.getElementById("dm");if(!el||typeof L==="undefined"){if(el)el.style.display="none";return}
 var m=L.map(el,{scrollWheelZoom:false}),all=[["🏠 הדירה (מיקום משוער)",HOME[0],HOME[1]]].concat(t.p);tiles(m);
 all.forEach(function(q,k){L.marker([q[1],q[2]],{icon:L.divIcon({className:"",html:'<div class="mk">'+(k?k:"🏠")+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(m).bindPopup(q[0])});
 m.fitBounds(all.map(function(q){return [q[1],q[2]]}),{padding:[30,30],maxZoom:16})}
-function go(){var x=location.hash,s=x.match(/^#stop-([1-6])$/),d=x.match(/^#day-([1-7])$/);if(s)stopView(+s[1]-1);else if(d)dayView(+d[1]-1);else if(x=="#tour")tourHome();else calHome();if(!s)LAST=d||x=="#tour"?x:"";window.scrollTo(0,0)}
+function go(){var sh=location.hash.match(/^#share=(.+)$/);if(sh){try{INCOMING=clean(JSON.parse(decodeURIComponent(escape(atob(sh[1])))))}catch(e){}history.replaceState(null,"",location.pathname)}var x=location.hash,s=x.match(/^#stop-([1-6])$/),d=x.match(/^#day-([1-7])$/);if(s)stopView(+s[1]-1);else if(d)dayView(+d[1]-1);else if(x=="#tour")tourHome();else calHome();if(!s)LAST=d||x=="#tour"?x:"";window.scrollTo(0,0)}
 window.addEventListener("hashchange",go);
 if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=function(){};
 go();
